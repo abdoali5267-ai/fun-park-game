@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>مدينة الملاهي</title>
+<meta name="description" content="لعبة أطفال ثلاثية الأبعاد بالعربي: مدينة ملاهي حية فيها ١٦ لعبة وأربع حكايات، من ٣ إلى ٩ سنين.">
+<meta property="og:title" content="مدينة الملاهي">
+<meta property="og:description" content="١٦ لعبة وأربع حكايات في مدينة ملاهي حية للأطفال">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://abdoali5267-ai.github.io/fun-park-game/share.jpg">
+<meta name="theme-color" content="#32134f">
+<link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&display=swap">
+<style>
+:root{color-scheme:light;--ink:#32134f;--mag:#d81e6b;--yel:#ffd23e;--blu:#1f63c9;--sh:#0003}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#6fd0f5;overscroll-behavior:none}
+body{color:var(--ink);font:700 17px/1.45 "Baloo Bhaijaan 2",Tahoma,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid var(--blu);outline-offset:3px}
+h1,h2{font-family:Lalezar,"Baloo Bhaijaan 2",Tahoma,sans-serif;font-weight:400;margin:0;line-height:1.1}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px 22px;border-radius:20px;background:var(--mag);color:#fff;font-weight:800;font-size:20px;box-shadow:0 5px 0 #8f0f43;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8f0f43}
+.btn.y{background:var(--yel);color:var(--ink);box-shadow:0 5px 0 #cf9500}.btn.w{background:#fff;color:var(--ink);box-shadow:0 5px 0 #cbbfe0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="cv" aria-label="مدينة الملاهي"></canvas>
+<style>
+#top{position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;pointer-events:none}#top>*{pointer-events:auto}
+#stars{display:flex;align-items:center;gap:8px;height:52px;padding:0 10px 0 18px;border-radius:26px;background:#fff;font-size:22px;font-weight:800;box-shadow:0 4px 0 var(--sh)}#stars.b{animation:b .35s}@keyframes b{40%{transform:scale(1.18)}}
+#stars small{font-size:15px;color:var(--mag);font-weight:800}
+.g{display:flex;gap:8px}.ic{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 0 var(--sh);padding:0}
+#out{height:52px;border-radius:26px;padding:0 20px;background:var(--mag);color:#fff;font-size:19px;font-weight:800;box-shadow:0 4px 0 #8f0f43}
+#say{position:fixed;top:76px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:min(92vw,600px);padding:8px 18px;border-radius:18px;background:#fff;font-size:19px;line-height:1.35;text-align:center;pointer-events:none;box-shadow:0 4px 0 var(--sh)}
+#say i{width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);flex:none}
+#big{position:fixed;top:34%;left:50%;transform:translate(-50%,-50%);font:400 150px/1 Lalezar,"Baloo Bhaijaan 2",Tahoma,sans-serif;color:var(--yel);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;pointer-events:none;opacity:0}#big.b{animation:bg .9s}@keyframes bg{0%{opacity:0;scale:.3}25%{opacity:1;scale:1.15}70%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+@media(max-width:480px){#top{padding:10px 8px;gap:4px}#stars{height:46px;font-size:19px;padding:0 6px 0 12px}#stars small{font-size:13px}.ic{width:46px;height:46px}.g{gap:5px}#out{height:46px;padding:0 15px;font-size:17px}#say{font-size:17px;padding:7px 14px;top:68px}#big{font-size:110px}}
+</style>
+<div id="top" hidden><button id="stars" aria-label="النجوم والجوايز"></button><button id="book"></button><button id="out" hidden>نرجع المدينة</button><div class="g"><button class="ic" id="view" aria-label="غيّروا الكاميرا" hidden></button><button class="ic" id="sky" aria-label="ليل أو نهار"></button><button class="ic" id="mute" aria-label="الصوت"></button><button class="ic" id="gear" aria-label="الشخصيات والإعدادات"></button></div></div>
+<div id="say" role="status" hidden></div><div id="big" aria-hidden="true"></div><button id="quest" hidden><img id="qi" alt=""><span id="qt"></span></button>
+<style>
+#book{display:flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 14px;border-radius:26px;background:var(--mag);color:#fff;font-size:18px;font-weight:800;box-shadow:0 4px 0 #8f0f43}
+#quest{position:fixed;top:78px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:min(94vw,560px);width:max-content;padding:6px 8px 6px 20px;border-radius:32px;background:var(--ink);color:#fff;font-size:18px;font-weight:800;line-height:1.3;text-align:start;box-shadow:0 5px 0 #0004}#quest img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:#ffe1a8}#quest.off,.hush #quest{display:none}
+#quest:not([hidden]):not(.off)~#say,body:has(#quest:not([hidden]):not(.off)) #say{top:152px}
+.hush #top,.hush #strip,.hush #say{display:none}.hush::before,.hush::after{content:"";position:fixed;left:0;right:0;height:7vh;background:var(--ink);z-index:1}.hush::before{top:0}.hush::after{bottom:0}
+#dlg{position:fixed;inset:auto 0 0;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center;width:min(94vw,720px);margin:0 auto 24px;padding:16px 20px 18px;border-radius:32px;background:#fff;box-shadow:0 8px 0 #0003;animation:dl .25s}@keyframes dl{from{transform:translateY(40px);opacity:0}}
+#dlg img{grid-row:1/4;width:124px;height:124px;border-radius:28px;object-fit:cover;background:#ffe1a8}#dn{font:400 24px/1 Lalezar,"Baloo Bhaijaan 2",Tahoma,sans-serif;color:var(--mag)}#dt{font-size:21px;line-height:1.45;min-height:61px;margin:0}#dgo{justify-self:end;min-height:50px;font-size:19px}
+@media(max-width:560px){#dlg{grid-template-columns:auto minmax(0,1fr);padding:14px;gap:4px 12px;border-radius:26px;margin-bottom:14px}#dlg img{width:78px;height:78px;border-radius:22px;grid-row:1/3}#dt{font-size:18px;min-height:52px}#dgo{grid-column:1/3;justify-self:stretch}#book span{display:none}#book{width:46px;height:46px;padding:0;justify-content:center;border-radius:50%}#quest{font-size:16px;top:68px;padding:5px 6px 5px 16px}#quest img{width:44px;height:44px}}
+#tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}#tl button{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 6px 12px;border-radius:24px;background:#efe6fa;text-align:center;line-height:1.3;transition:transform .12s}#tl button:active{transform:scale(.97)}#tl img{display:block;width:100%;aspect-ratio:7/5;object-fit:cover;border-radius:19px;margin-bottom:8px}#tl b{display:block;font:400 22px/1.15 Lalezar,"Baloo Bhaijaan 2",Tahoma,sans-serif;color:var(--mag)}#tl span{font-size:15px}#tl svg{position:absolute;top:-6px;inset-inline-start:-4px}#tales .card{width:min(100%,700px)}#tales h2{font-size:34px;margin-bottom:12px}
+@media(max-width:480px){#tl{gap:8px}#tl b{font-size:18px}#tl span{font-size:14px;display:block}}
+@media(max-height:800px) and (min-width:760px){#tl{grid-template-columns:repeat(4,minmax(0,1fr))}#tales .card{width:min(100%,980px)}}
+</style>
+<div id="dlg" role="dialog" aria-label="كلام" hidden><img id="dpic" alt=""><div id="dn"></div><p id="dt" aria-live="polite"></p><button class="btn" id="dgo">كمّل</button></div>
+<style>
+#strip{position:fixed;inset:auto 0 0;display:flex;gap:10px;overflow-x:auto;padding:14px 14px 16px;touch-action:pan-x;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
+#strip button{position:relative;flex:none;width:112px;padding:5px 5px 6px;border-radius:22px;background:#fff;box-shadow:0 5px 0 var(--sh);font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap;transition:transform .12s}#strip button:active{transform:translateY(4px)}
+#strip img{display:block;width:102px;height:82px;border-radius:17px;margin-bottom:5px;object-fit:cover;background:#ffe3ee}#strip svg{position:absolute;top:-7px;inset-inline-start:-5px}
+#bot{position:fixed;inset:auto 0 0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 12px 16px;pointer-events:none}#bot>*{pointer-events:auto}
+#prog{display:flex;align-items:center;gap:10px;width:min(100%,360px);height:44px;padding:0 14px;border-radius:22px;background:#fff;box-shadow:0 4px 0 var(--sh);font-size:18px;font-weight:800;pointer-events:none;white-space:nowrap}#prog b{flex:1;height:16px;border-radius:8px;background:#e6dcf2;overflow:hidden}#prog i{display:block;height:100%;border-radius:8px;background:var(--mag);transition:width .3s}
+#acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#acts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:80px;height:80px;border-radius:22px;background:#fff;font-size:16px;font-weight:800;line-height:1.15;box-shadow:0 5px 0 var(--sh);padding:4px}#acts button:active{transform:translateY(4px);box-shadow:none}#acts button[aria-pressed=true]{background:var(--yel)}#acts em{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 -5px 0 #0002}
+#end{width:min(100%,500px);background:#fff;border-radius:28px;padding:20px;text-align:center;box-shadow:0 6px 0 var(--sh)}#end h2{font-size:32px}#end p{margin:6px 0 14px;font-size:18px}.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.row .btn{flex:1 1 150px}
+@media(max-height:520px){#strip{padding:8px 10px 10px}#strip button{width:92px;font-size:14px}#strip img{width:82px;height:54px}}
+</style>
+<nav id="strip" aria-label="ألعاب المدينة" hidden></nav><div id="bot"></div>
+<style>
+.ov{position:fixed;inset:0;display:grid;place-items:end center;padding:14px;overflow:auto;touch-action:pan-y}
+.card{width:min(100%,640px);background:#fff;border-radius:32px;padding:20px 20px 22px;text-align:center;box-shadow:0 8px 0 var(--sh)}.card h1{font-size:clamp(38px,9vw,56px);color:var(--mag)}.card p{margin:2px 0 12px}
+.pk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:0 0 14px}.pk button{padding:4px;border-radius:18px;background:#efe6fa;font-size:15px;font-weight:800;line-height:1.3;white-space:nowrap}.pk img{display:block;width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover;background:#dccdf2}.pk button[aria-pressed=true]{background:var(--yel)}
+#name{width:100%;height:52px;border-radius:18px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:18px;text-align:center;margin-bottom:14px;user-select:text;-webkit-user-select:text}#name::placeholder{color:#7b6690}
+#start .btn{flex-direction:column;gap:0;line-height:1.25;padding:10px}#start small{font-size:15px;font-weight:700}
+#reset{margin-top:12px;background:none;text-decoration:underline;font-size:15px;min-height:44px;padding:0 12px}
+#prz .pk{grid-template-columns:repeat(4,minmax(0,1fr))}#prz .pk span{display:flex;justify-content:center;align-items:center;gap:4px}#prz h2{font-size:32px}
+@media(max-width:560px){.pk{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:16px 14px 18px;border-radius:26px}#start .pk button{font-size:14px}}
+@media(max-height:560px){#start .card h1{font-size:30px}.card p{margin:0 0 6px}#name{height:44px;margin-bottom:8px}#start .pk{margin-bottom:8px;grid-template-columns:repeat(8,minmax(0,1fr))}}
+#fade{position:fixed;inset:0;background:var(--mag);clip-path:circle(0 at 50% 50%);transition:clip-path .28s;pointer-events:none}#fade.on{clip-path:circle(150% at 50% 50%)}
+</style>
+<div id="start" class="ov"><div class="card"><h1>مدينة الملاهي</h1><p id="load">١٦ لعبة وأربع حكايات مستنياكم. مين هيدخل؟</p>
+<div class="pk" id="who" role="group" aria-label="اختاروا الشخصية"></div>
+<label class="sr" for="name">اسمك</label><input id="name" maxlength="12" autocomplete="off" placeholder="اسمك على البوابة (لو حابب)">
+<div class="row"><button class="btn y" id="go-s">من ٣ إلى ٥ سنين<small>سهل ومعاه مساعدة</small></button><button class="btn" id="go-b">من ٦ إلى ٩ سنين<small>أسرع وفيه تفكير</small></button></div>
+<button id="reset" hidden>نبدأ من الأول</button></div></div>
+<div id="tales" class="ov" hidden><div class="card"><h2>حكايات المدينة</h2><div id="tl"></div><button class="btn w" id="tfree">نلعب براحتنا</button></div></div>
+<div id="prz" class="ov" hidden><div class="card"><h2>كشك الجوايز</h2><p id="przt"></p><div class="pk" id="wear"></div><button class="btn w" id="przx">نرجع المدينة</button></div></div>
+<div id="fade"></div>
+<script src="three.min.js"></script><script src="voices/lines.js"></script><script src="voices/list.js"></script><script src="voice.js"></script><script src="look.js"></script><script src="models.js"></script><script src="rides.js"></script><script src="decor.js"></script><script src="story.js"></script><script src="plays.js"></script><script src="park.js"></script>
+</body></html>
